@@ -3,6 +3,7 @@ package fr.fms.spring_proj;
 import fr.fms.spring_proj.dao.ArticleRepository;
 import fr.fms.spring_proj.dao.CategoryRepository;
 import fr.fms.spring_proj.entities.Article;
+import fr.fms.spring_proj.entities.Category;
 import fr.fms.spring_proj.exception.EmptyArrayException;
 import fr.fms.spring_proj.utils.DisplayTable;
 import fr.fms.spring_proj.utils.InputUtils;
@@ -11,6 +12,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Scanner;
 
@@ -40,8 +42,28 @@ public class SpringTpShop implements CommandLineRunner {
         displayTable.show(scanner, "Que souhaitez vous faire ?");
     }
 
-    public void ajouterUnArticle() {
-
+    public void ajouterUnArticle(Scanner scanner) {
+        System.out.println("Veuillez entrez le nom de l'article");
+        String nomArticle = InputUtils.readNonEmptyLine(scanner);
+        System.out.println("Veuillez entrez le nom de la marque de l'article");
+        String marqueArticle = InputUtils.readNonEmptyLine(scanner);
+        System.out.println("Veuillez entre le prix de l'article");
+        String stringPrice = InputUtils.readMatchingRegex(scanner, "^[0-9]+(.)?[0-9]?[0-9]?$", "Veuillez entrer un nombre ex: 5000.55");
+        Double price =  Double.valueOf(stringPrice);
+        List<Category> categories = categoryRepository.findAll();
+        for (Category category : categories) {
+            System.out.println(category.getId() + " -> " + category.getName());
+        }
+        System.out.println("0 -> For none");
+        int indexCategory = InputUtils.readInteger(scanner, 0, Integer.MAX_VALUE);
+        Category category = categoryRepository.findById((long) indexCategory).orElse(null);
+        Article article = new Article(nomArticle, marqueArticle, price, category);
+        System.out.println("Résumé");
+        System.out.println(article);
+        System.out.println("Etes vous sur ? y/n");
+        if(InputUtils.readBoolean(scanner)) {
+            articleRepository.save(article);
+        }
     }
 
     public void afficherUnArticle() {
@@ -106,7 +128,7 @@ public class SpringTpShop implements CommandLineRunner {
                     afficherAvecPagination(scanner);
                     break;
                 case 3:
-                    ajouterUnArticle();
+                    ajouterUnArticle(scanner);
                     break;
                 case 4:
                     afficherUnArticle();
