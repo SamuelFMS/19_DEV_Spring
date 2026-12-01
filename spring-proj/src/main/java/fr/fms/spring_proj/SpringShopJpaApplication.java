@@ -102,5 +102,12 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         for(Article monArticle : articleRepository.findAll(Sort.by("name").descending())) {
             System.out.println(monArticle);
         }
+        /*
+        Exercice 1.7 : Ajouter une méthode de votre choix
+        */
+        Category category = categoryRepository.findById(1l).orElse(null);
+        for(Article monArticle : articleRepository.findByCategory(category)) {
+            System.out.println(monArticle);
+        }
     }
 }
