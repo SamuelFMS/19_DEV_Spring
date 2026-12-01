@@ -6,6 +6,8 @@ import fr.fms.spring_proj.entities.Article;
 import fr.fms.spring_proj.entities.Category;
 import fr.fms.spring_proj.exception.EmptyArrayException;
 import fr.fms.spring_proj.utils.DisplayTable;
+import fr.fms.spring_proj.utils.InputUtils;
+import fr.fms.spring_proj.utils.StringUtils;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -27,11 +29,98 @@ public class SpringTpShop implements CommandLineRunner {
         SpringApplication.run(fr.fms.spring_proj.SpringShopJpaApplication.class, args);
     }
 
+    public void afficherSansPagination(){
+
+    }
+    public void afficherAvecPagination(){
+
+    }
+    public void ajouterUnArticle(){
+
+    }
+    public void afficherUnArticle(){
+
+    }
+    public void supprimerUnArticle() {
+
+    }
+    public void modifierUnArticle() {
+
+    }
+    public void ajouterUneCategorie() {
+
+    }
+    public void afficherUneCategorie(){
+
+    }
+    public void supprimerUneCategorie() {
+
+    }
+    public void modifierUneCategorie() {
+
+    }
+    public void afficherTousLesArticlesDuneCategorie() {
+
+    }
     @Override
     public void run(String... args) throws EmptyArrayException {
-        System.out.println("1: Afficher tous les articles");
+        Scanner scanner = new Scanner(System.in);
+        String delimiter = StringUtils.repeat("*",20);
+        System.out.println("1: Afficher tous les articles sans Pagination");
+        System.out.println("2: Afficher tous les articles avec Pagination");
+        System.out.println(delimiter);
+        System.out.println("3: Ajouter un article");
+        System.out.println("4: Afficher un article");
+        System.out.print("5: Supprimer un article");
+        System.out.print("6: Modifier un article");
+        System.out.println(delimiter);
+        System.out.println("7: Ajouter une catégorie");
+        System.out.println("8: Afficher une catégorie");
+        System.out.println("9: Supprimer une catégorie");
+        System.out.println("10: Mettre a jour une catégorie");
+        System.out.println("11: Afficher tous les articles d'une catégorie");
+        System.out.println(delimiter);
+        System.out.println("12: Sortir du programme");
+        int choix = InputUtils.readInteger(scanner, 1,12);
+        switch (choix) {
+            case 1:
+                afficherSansPagination();
+                break;
+            case 2:
+                afficherAvecPagination();
+                break;
+            case 3:
+                ajouterUnArticle();
+                break;
+            case 4:
+                afficherUnArticle();
+                break;
+            case 5:
+                supprimerUnArticle();
+                break;
+            case 6:
+                modifierUnArticle();
+                break;
+            case 7:
+                ajouterUneCategorie();
+                break;
+            case 8:
+                afficherUneCategorie();
+                break;
+            case 9:
+                supprimerUneCategorie();
+                break;
+            case 10:
+                modifierUneCategorie();
+                break;
+            case 11:
+                afficherTousLesArticlesDuneCategorie();
+                break;
+
+
+        }
         DisplayTable<Article> displayTable = new DisplayTable<>(articleRepository.findAll());
-        displayTable.show(new Scanner(System.in), "Que souhaitez vous faire ?");
+        displayTable.show(scanner, "Que souhaitez vous faire ?");
     }
 
 }
