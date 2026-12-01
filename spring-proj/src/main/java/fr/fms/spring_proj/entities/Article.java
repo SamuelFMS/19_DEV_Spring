@@ -1,5 +1,6 @@
 package fr.fms.spring_proj.entities;
 
+import fr.fms.spring_proj.utils.TableRow;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -10,7 +11,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity @Getter @Setter @ToString
-public class Article {
+public class Article implements TableRow {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
@@ -28,5 +29,15 @@ public class Article {
         this.brand = brand;
         this.price = price;
         this.category = category;
+    }
+
+    @Override
+    public String[] getColumnNames() {
+        return new String[]{"name", "brand", "price"};
+    }
+
+    @Override
+    public String[] getRowData() {
+        return new String[]{this.name, this.brand, String.valueOf(this.price)};
     }
 }
