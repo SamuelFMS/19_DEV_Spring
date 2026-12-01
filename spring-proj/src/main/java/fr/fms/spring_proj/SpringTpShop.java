@@ -3,7 +3,6 @@ package fr.fms.spring_proj;
 import fr.fms.spring_proj.dao.ArticleRepository;
 import fr.fms.spring_proj.dao.CategoryRepository;
 import fr.fms.spring_proj.entities.Article;
-import fr.fms.spring_proj.entities.Category;
 import fr.fms.spring_proj.exception.EmptyArrayException;
 import fr.fms.spring_proj.utils.DisplayTable;
 import fr.fms.spring_proj.utils.InputUtils;
@@ -11,8 +10,8 @@ import fr.fms.spring_proj.utils.StringUtils;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.data.domain.Sort;
 
+import java.util.List;
 import java.util.Scanner;
 
 @SpringBootApplication
@@ -29,98 +28,114 @@ public class SpringTpShop implements CommandLineRunner {
         SpringApplication.run(fr.fms.spring_proj.SpringShopJpaApplication.class, args);
     }
 
-    public void afficherSansPagination(){
+    public void afficherSansPagination(Scanner scanner) throws EmptyArrayException {
+        List<Article> articles = articleRepository.findAll();
+        DisplayTable<Article> displayTable = new DisplayTable<>(articles);
+        displayTable.setItemsPerPage(articles.size());
+        displayTable.show(scanner, "Que souhaitez vous faire ?");
+    }
+
+    public void afficherAvecPagination(Scanner scanner) throws EmptyArrayException {
+        DisplayTable<Article> displayTable = new DisplayTable<>(articleRepository.findAll());
+        displayTable.show(scanner, "Que souhaitez vous faire ?");
+    }
+
+    public void ajouterUnArticle() {
 
     }
-    public void afficherAvecPagination(){
+
+    public void afficherUnArticle() {
 
     }
-    public void ajouterUnArticle(){
 
-    }
-    public void afficherUnArticle(){
-
-    }
     public void supprimerUnArticle() {
 
     }
+
     public void modifierUnArticle() {
 
     }
+
     public void ajouterUneCategorie() {
 
     }
-    public void afficherUneCategorie(){
+
+    public void afficherUneCategorie() {
 
     }
+
     public void supprimerUneCategorie() {
 
     }
+
     public void modifierUneCategorie() {
 
     }
+
     public void afficherTousLesArticlesDuneCategorie() {
 
     }
+
     @Override
     public void run(String... args) throws EmptyArrayException {
         Scanner scanner = new Scanner(System.in);
-        String delimiter = StringUtils.repeat("*",20);
-        System.out.println("1: Afficher tous les articles sans Pagination");
-        System.out.println("2: Afficher tous les articles avec Pagination");
-        System.out.println(delimiter);
-        System.out.println("3: Ajouter un article");
-        System.out.println("4: Afficher un article");
-        System.out.print("5: Supprimer un article");
-        System.out.print("6: Modifier un article");
-        System.out.println(delimiter);
-        System.out.println("7: Ajouter une catégorie");
-        System.out.println("8: Afficher une catégorie");
-        System.out.println("9: Supprimer une catégorie");
-        System.out.println("10: Mettre a jour une catégorie");
-        System.out.println("11: Afficher tous les articles d'une catégorie");
-        System.out.println(delimiter);
-        System.out.println("12: Sortir du programme");
-        int choix = InputUtils.readInteger(scanner, 1,12);
-        switch (choix) {
-            case 1:
-                afficherSansPagination();
-                break;
-            case 2:
-                afficherAvecPagination();
-                break;
-            case 3:
-                ajouterUnArticle();
-                break;
-            case 4:
-                afficherUnArticle();
-                break;
-            case 5:
-                supprimerUnArticle();
-                break;
-            case 6:
-                modifierUnArticle();
-                break;
-            case 7:
-                ajouterUneCategorie();
-                break;
-            case 8:
-                afficherUneCategorie();
-                break;
-            case 9:
-                supprimerUneCategorie();
-                break;
-            case 10:
-                modifierUneCategorie();
-                break;
-            case 11:
-                afficherTousLesArticlesDuneCategorie();
-                break;
+        String delimiter = StringUtils.repeat("*", 20);
+        boolean continueProgram = true;
+        while (continueProgram) {
+            System.out.println("1: Afficher tous les articles sans Pagination");
+            System.out.println("2: Afficher tous les articles avec Pagination");
+            System.out.println(delimiter);
+            System.out.println("3: Ajouter un article");
+            System.out.println("4: Afficher un article");
+            System.out.println("5: Supprimer un article");
+            System.out.println("6: Modifier un article");
+            System.out.println(delimiter);
+            System.out.println("7: Ajouter une catégorie");
+            System.out.println("8: Afficher une catégorie");
+            System.out.println("9: Supprimer une catégorie");
+            System.out.println("10: Mettre a jour une catégorie");
+            System.out.println("11: Afficher tous les articles d'une catégorie");
+            System.out.println(delimiter);
+            System.out.println("12: Sortir du programme");
+            int choix = InputUtils.readInteger(scanner, 1, 12);
+            switch (choix) {
+                case 1:
+                    afficherSansPagination(scanner);
+                    break;
+                case 2:
+                    afficherAvecPagination(scanner);
+                    break;
+                case 3:
+                    ajouterUnArticle();
+                    break;
+                case 4:
+                    afficherUnArticle();
+                    break;
+                case 5:
+                    supprimerUnArticle();
+                    break;
+                case 6:
+                    modifierUnArticle();
+                    break;
+                case 7:
+                    ajouterUneCategorie();
+                    break;
+                case 8:
+                    afficherUneCategorie();
+                    break;
+                case 9:
+                    supprimerUneCategorie();
+                    break;
+                case 10:
+                    modifierUneCategorie();
+                    break;
+                case 11:
+                    afficherTousLesArticlesDuneCategorie();
+                    break;
 
 
+            }
         }
-        DisplayTable<Article> displayTable = new DisplayTable<>(articleRepository.findAll());
-        displayTable.show(scanner, "Que souhaitez vous faire ?");
     }
 
 }

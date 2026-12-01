@@ -1,6 +1,7 @@
 package fr.fms.spring_proj.utils;
 
 import fr.fms.spring_proj.exception.EmptyArrayException;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,7 +18,8 @@ public class DisplayTable<T extends TableRow> {
     /**
      * Number of item per page
      */
-    private static final int ITEMS_PER_PAGE = 5;
+    @Setter
+    private int itemsPerPage = 5;
     /**
      * List of data of the table cannot be empty
      */
@@ -104,7 +106,7 @@ public class DisplayTable<T extends TableRow> {
      * @return
      */
     protected int getTotalPages() {
-        return (int) Math.ceil((double) filteredData.size() / ITEMS_PER_PAGE);
+        return (int) Math.ceil((double) filteredData.size() / itemsPerPage);
     }
 
     /**
@@ -133,7 +135,7 @@ public class DisplayTable<T extends TableRow> {
      * @return
      */
     protected List<T> getCurrentPageData() {
-        return filteredData.subList(currentPage * ITEMS_PER_PAGE, Math.min((currentPage + 1) * ITEMS_PER_PAGE, filteredData.size()));
+        return filteredData.subList(currentPage * itemsPerPage, Math.min((currentPage + 1) * itemsPerPage, filteredData.size()));
     }
 
     /**
