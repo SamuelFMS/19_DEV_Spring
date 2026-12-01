@@ -89,8 +89,25 @@ public class SpringTpShop implements CommandLineRunner {
         }
     }
 
-    public void modifierUnArticle() {
+    public void modifierUnArticle(Scanner scanner) throws EmptyArrayException {
+        SearchTable<Article> searchTable = new SearchTable<>(articleRepository.findAll());
+        String idArticle = searchTable.show(scanner, "Quel article souhaitez vous editez?" );
+        if(idArticle!=null) {
+            Article article = articleRepository.findById(Long.valueOf(idArticle)).orElse(null);
+            if (article != null) {
+                System.out.printf("1 - Nom (%s)\n", article.getName());
+                System.out.printf("2 - Marque (%s)\n", article.getBrand());
+                System.out.printf("3 - Prix (%s)\n", String.valueOf(article.getPrice()));
+                System.out.printf("4 - Categorie (%s)\n", article.getCategory().getName());
+                System.out.println("0 - Retour");
+                int choix = InputUtils.readInteger(scanner, 0, 4);
+                switch (choix) {
+                    case 0:
 
+                }
+
+            }
+        }
     }
 
     public void ajouterUneCategorie() {
@@ -152,7 +169,7 @@ public class SpringTpShop implements CommandLineRunner {
                     supprimerUnArticle(scanner);
                     break;
                 case 6:
-                    modifierUnArticle();
+                    modifierUnArticle(scanner);
                     break;
                 case 7:
                     ajouterUneCategorie();
