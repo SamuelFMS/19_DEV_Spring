@@ -1,5 +1,6 @@
-package fr.fms.spring_proj;
+package fr.fms.spring_proj.runner;
 
+import fr.fms.spring_proj.SpringProjApplication;
 import fr.fms.spring_proj.dao.ArticleRepository;
 import fr.fms.spring_proj.dao.CategoryRepository;
 import fr.fms.spring_proj.entities.Article;
@@ -12,23 +13,21 @@ import fr.fms.spring_proj.utils.StringUtils;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Scanner;
 
-@SpringBootApplication
-public class SpringTpShop implements CommandLineRunner {
+@Component
+@Profile("tp")
+public class TpShopRunner implements CommandLineRunner {
     private final ArticleRepository articleRepository;
     private final CategoryRepository categoryRepository;
 
-    public SpringTpShop(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
+    public TpShopRunner(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
         this.articleRepository = articleRepository;
         this.categoryRepository = categoryRepository;
-    }
-
-    public static void main(String[] args) {
-        SpringApplication.run(fr.fms.spring_proj.SpringShopJpaApplication.class, args);
     }
 
     public void afficherSansPagination(Scanner scanner) throws EmptyArrayException {

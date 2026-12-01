@@ -1,26 +1,25 @@
-package fr.fms.spring_proj;
+package fr.fms.spring_proj.runner;
 
+import fr.fms.spring_proj.SpringProjApplication;
 import fr.fms.spring_proj.dao.ArticleRepository;
 import fr.fms.spring_proj.dao.CategoryRepository;
 import fr.fms.spring_proj.entities.Article;
 import fr.fms.spring_proj.entities.Category;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Profile;
 import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Component;
 
-@SpringBootApplication
-public class SpringShopJpaApplication implements CommandLineRunner {
+@Component
+@Profile("exercice")
+public class ExerciceRunner implements CommandLineRunner {
     private final ArticleRepository articleRepository;
     private final CategoryRepository categoryRepository;
 
-    public SpringShopJpaApplication(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
+    public ExerciceRunner(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
         this.articleRepository = articleRepository;
         this.categoryRepository = categoryRepository;
-    }
-
-    public static void main(String[] args) {
-        SpringApplication.run(SpringShopJpaApplication.class, args);
     }
 
     @Override
