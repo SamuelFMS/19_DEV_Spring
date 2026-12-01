@@ -54,7 +54,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         for(Article article : articleRepository.searchArticles("sung", 100)) {
             System.out.println(article);
         }
-         */
+        */
         /*
          Exercice 1.2 : Trouver 2 moyens pour récupérer et afficher sur la console un article en base
          puis, dans un second temps, afficher tous les articles en base.
@@ -65,5 +65,13 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         for(Article monArticle : articleRepository.findAll()) {
             System.out.println(monArticle);
         }
+        /*
+         Exercice 1.3 : Ajouter une méthode qui permette de renvoyer tous les articles contenants
+         telle description et telle marque.
+         */
+        for(Article monArticleNameAndDescription : articleRepository.findByNameAndBrand("GalaxyS42", "Samsung")) {
+            System.out.println(monArticleNameAndDescription);
+        }
+
     }
 }
