@@ -75,8 +75,18 @@ public class SpringTpShop implements CommandLineRunner {
         scanner.next();
     }
 
-    public void supprimerUnArticle() {
-
+    public void supprimerUnArticle(Scanner scanner) throws EmptyArrayException {
+        SearchTable<Article> searchTable = new SearchTable<>(articleRepository.findAll());
+        String idArticle = searchTable.show(scanner, "Quel article souhaitez vous supprimez?" );
+        if(idArticle!=null) {
+            Article article = articleRepository.findById(Long.valueOf(idArticle)).orElse(null);
+            if (article != null) {
+                System.out.println("Etes vous sur de vouloir supprier l'article " + article);
+                if (InputUtils.readBoolean(scanner)) {
+                    articleRepository.delete(article);
+                }
+            }
+        }
     }
 
     public void modifierUnArticle() {
@@ -139,7 +149,7 @@ public class SpringTpShop implements CommandLineRunner {
                     afficherUnArticle(scanner);
                     break;
                 case 5:
-                    supprimerUnArticle();
+                    supprimerUnArticle(scanner);
                     break;
                 case 6:
                     modifierUnArticle();
