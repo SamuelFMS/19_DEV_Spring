@@ -73,5 +73,13 @@ public class SpringShopJpaApplication implements CommandLineRunner {
             System.out.println(monArticleNameAndDescription);
         }
 
+        /*
+         Exercice
+         1.4 : Ajouter une méthode qui permet de supprimer un article à partir de l’id
+        */
+        /*
+        Article articleTest = articleRepository.save(new Article("Test", "Test", 100, null));
+        articleRepository.deleteById(articleTest.getId());
+        */
     }
 }
