@@ -81,5 +81,15 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         Article articleTest = articleRepository.save(new Article("Test", "Test", 100, null));
         articleRepository.deleteById(articleTest.getId());
         */
+        /*
+        Exercice 1.5 : Ajouter une méthode qui permet de mettre à jour un article à partir de l’id
+         */
+        Article articleUpdate = articleRepository.findById(1l).orElse(null);
+        if(articleUpdate!=null) {
+            System.out.println(articleUpdate);
+            articleUpdate.setName("GalaxyS56");
+            articleRepository.save(articleUpdate);
+            System.out.println(articleUpdate);
+        }
     }
 }
