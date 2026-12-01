@@ -16,4 +16,5 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> searchArticles(@Param("x") String brandContain, @Param("y")double priceSup);
     List<Article> findByNameAndBrand(String name, String brand);
     List<Article> findByCategory(Category category);
+    Article findByName(String name);
 }

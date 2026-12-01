@@ -33,11 +33,11 @@ public class Article implements TableRow {
 
     @Override
     public String[] getColumnNames() {
-        return new String[]{"name", "brand", "price"};
+        return new String[]{"id","name", "brand", "price"};
     }
 
     @Override
     public String[] getRowData() {
-        return new String[]{this.name, this.brand, String.valueOf(this.price)};
+        return new String[]{String.valueOf(this.getId()),this.name, this.brand, String.valueOf(this.price)};
     }
 }

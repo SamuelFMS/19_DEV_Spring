@@ -7,6 +7,7 @@ import fr.fms.spring_proj.entities.Category;
 import fr.fms.spring_proj.exception.EmptyArrayException;
 import fr.fms.spring_proj.utils.DisplayTable;
 import fr.fms.spring_proj.utils.InputUtils;
+import fr.fms.spring_proj.utils.SearchTable;
 import fr.fms.spring_proj.utils.StringUtils;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -66,8 +67,12 @@ public class SpringTpShop implements CommandLineRunner {
         }
     }
 
-    public void afficherUnArticle() {
-
+    public void afficherUnArticle(Scanner scanner) throws EmptyArrayException {
+        SearchTable<Article> searchTable = new SearchTable<>(articleRepository.findAll());
+        String nomArticle = searchTable.show(scanner, "Quel article souhaitez");
+        Article article = articleRepository.findById(Long.valueOf(nomArticle)).orElse(null);
+        System.out.println(article);
+        scanner.next();
     }
 
     public void supprimerUnArticle() {
@@ -131,7 +136,7 @@ public class SpringTpShop implements CommandLineRunner {
                     ajouterUnArticle(scanner);
                     break;
                 case 4:
-                    afficherUnArticle();
+                    afficherUnArticle(scanner);
                     break;
                 case 5:
                     supprimerUnArticle();
