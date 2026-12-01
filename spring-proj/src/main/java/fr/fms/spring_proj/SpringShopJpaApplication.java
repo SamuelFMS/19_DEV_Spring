@@ -7,6 +7,7 @@ import fr.fms.spring_proj.entities.Category;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.domain.Sort;
 
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
@@ -90,6 +91,16 @@ public class SpringShopJpaApplication implements CommandLineRunner {
             articleUpdate.setName("GalaxyS56");
             articleRepository.save(articleUpdate);
             System.out.println(articleUpdate);
+        }
+        /*
+        Exercice 1.6 : Ajouter des moyens pour afficher les noms des catégories classés par ordre
+        croissant puis décroissant
+        */
+        for(Article monArticle : articleRepository.findAll(Sort.by("name").ascending())) {
+            System.out.println(monArticle);
+        }
+        for(Article monArticle : articleRepository.findAll(Sort.by("name").descending())) {
+            System.out.println(monArticle);
         }
     }
 }
