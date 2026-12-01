@@ -24,6 +24,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        /*
+            Tutorial
+         */
+        /*
         articleRepository.deleteAll();
         categoryRepository.deleteAll();
         //categoryRepository.save(new Category("Smartphone"));
@@ -49,6 +53,17 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         }
         for(Article article : articleRepository.searchArticles("sung", 100)) {
             System.out.println(article);
+        }
+         */
+        /*
+         Exercice 1.2 : Trouver 2 moyens pour récupérer et afficher sur la console un article en base
+         puis, dans un second temps, afficher tous les articles en base.
+         */
+        Article article = articleRepository.findById(5L).orElse(null);
+        System.out.println(article);
+
+        for(Article monArticle : articleRepository.findAll()) {
+            System.out.println(monArticle);
         }
     }
 }
