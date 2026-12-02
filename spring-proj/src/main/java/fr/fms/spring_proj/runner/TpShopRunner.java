@@ -5,15 +5,22 @@ import fr.fms.spring_proj.dao.CategoryRepository;
 import fr.fms.spring_proj.entities.Article;
 import fr.fms.spring_proj.entities.Category;
 import fr.fms.spring_proj.exception.EmptyArrayException;
+import fr.fms.spring_proj.utils.ListUtils;
+import fr.fms.spring_proj.utils.forms.Form;
+import fr.fms.spring_proj.utils.forms.ListRowType;
+import fr.fms.spring_proj.utils.forms.MoneyRowType;
+import fr.fms.spring_proj.utils.forms.TextRowType;
 import fr.fms.spring_proj.utils.table.DisplayTable;
 import fr.fms.spring_proj.utils.InputUtils;
 import fr.fms.spring_proj.utils.table.SearchTable;
 import fr.fms.spring_proj.utils.StringUtils;
+import org.antlr.v4.runtime.misc.ObjectEqualityComparator;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 @Component
@@ -21,7 +28,6 @@ import java.util.Scanner;
 public class TpShopRunner implements CommandLineRunner {
     private final ArticleRepository articleRepository;
     private final CategoryRepository categoryRepository;
-
     public TpShopRunner(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
         this.articleRepository = articleRepository;
         this.categoryRepository = categoryRepository;
@@ -40,21 +46,17 @@ public class TpShopRunner implements CommandLineRunner {
     }
 
     public void ajouterUnArticle(Scanner scanner) {
-        System.out.println("Veuillez entrez le nom de l'article");
-        String nomArticle = InputUtils.readNonEmptyLine(scanner);
-        System.out.println("Veuillez entrez le nom de la marque de l'article");
-        String marqueArticle = InputUtils.readNonEmptyLine(scanner);
-        System.out.println("Veuillez entre le prix de l'article");
-        String stringPrice = InputUtils.readMatchingRegex(scanner, "^[0-9]+(.)?[0-9]?[0-9]?$", "Veuillez entrer un nombre ex: 5000.55");
-        Double price =  Double.valueOf(stringPrice);
         List<Category> categories = categoryRepository.findAll();
-        for (Category category : categories) {
-            System.out.println(category.getId() + " -> " + category.getName());
-        }
-        System.out.println("0 -> For none");
-        int indexCategory = InputUtils.readInteger(scanner, 0, Integer.MAX_VALUE);
-        Category category = categoryRepository.findById((long) indexCategory).orElse(null);
-        Article article = new Article(nomArticle, marqueArticle, price, category);
+        Map<Integer, String> listCategoryToMap = ListUtils.listCategoryToMap(categories);
+        listCategoryToMap.put(0, "Aucune Category");
+        Form createArticle = new Form(new TextRowType("Nom Article", "Veuillez entrez le nom de l'article"),
+                new TextRowType("Marque", "Veuillez entrez la marque"),
+                new MoneyRowType("Prix", "Veuillez entrez le prix"),
+                new ListRowType("Category", "Veuillez entrez l'id de la catégorie", listCategoryToMap));
+        Map<String, Object> resCreateArticle = createArticle.create(scanner);
+        Integer idCategory = (Integer) resCreateArticle.get("Category");
+        Category category = categoryRepository.findById(idCategory.longValue()).orElse(null);
+        Article article = new Article((String) resCreateArticle.get("Nom Article"), (String) resCreateArticle.get("Marque"), (double) resCreateArticle.get("Prix"), category);
         System.out.println("Résumé");
         System.out.println(article);
         System.out.println("Etes vous sur ? y/n");
@@ -86,20 +88,47 @@ public class TpShopRunner implements CommandLineRunner {
     }
 
     public void modifierUnArticle(Scanner scanner) throws EmptyArrayException {
+        List<Category> categories = categoryRepository.findAll();
+        Map<Integer, String> listCategoryToMap = ListUtils.listCategoryToMap(categories);
         SearchTable<Article> searchTable = new SearchTable<>(articleRepository.findAll());
         String idArticle = searchTable.show(scanner, "Quel article souhaitez vous editez?" );
         if(idArticle!=null) {
             Article article = articleRepository.findById(Long.valueOf(idArticle)).orElse(null);
             if (article != null) {
-                System.out.printf("1 - Nom (%s)\n", article.getName());
-                System.out.printf("2 - Marque (%s)\n", article.getBrand());
-                System.out.printf("3 - Prix (%s)\n", String.valueOf(article.getPrice()));
-                System.out.printf("4 - Categorie (%s)\n", article.getCategory().getName());
-                System.out.println("0 - Retour");
-                int choix = InputUtils.readInteger(scanner, 0, 4);
-                switch (choix) {
-                    case 0:
-
+                Form createArticle = new Form(new TextRowType("Nom Article", "Veuillez entrez le nom de l'article", article.getName()),
+                        new TextRowType("Marque", "Veuillez entrez la marque", article.getBrand()),
+                        new MoneyRowType("Prix", "Veuillez entrez le prix", article.getPrice()),
+                        new ListRowType("Category", "Veuillez entrez l'id de la catégorie", article.getCategory().getId(),listCategoryToMap));
+                Map<String, Object> resEdit = createArticle.edit(scanner);
+                if(!resEdit.isEmpty()) {
+                    for(Map.Entry<String, Object> modification : resEdit.entrySet()){
+                        System.out.println(modification);
+                        switch (modification.getKey()) {
+                            case "Category":
+                                Integer idCategory = (Integer) modification.getValue();
+                                Category category = categoryRepository.findById(idCategory.longValue()).orElse(null);
+                                article.setCategory(category);
+                                break;
+                            case "Prix":
+                                double prix = (double)modification.getValue();
+                                article.setPrice(prix);
+                                break;
+                            case "Marque":
+                                String brand =  (String) modification.getValue();
+                                article.setBrand(brand);
+                                break;
+                            case "Nom Article":
+                                String nomArticle = (String) modification.getValue();
+                                article.setName(nomArticle);
+                                break;
+                        }
+                    }
+                    System.out.println("Etes vous sur ? y/n");
+                    if(InputUtils.readBoolean(scanner)) {
+                        articleRepository.save(article);
+                    }
+                } else {
+                    System.out.println("Aucune modification");
                 }
 
             }
