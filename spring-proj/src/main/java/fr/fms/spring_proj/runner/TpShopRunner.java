@@ -188,8 +188,15 @@ public class TpShopRunner implements CommandLineRunner {
         }
     }
 
-    public void afficherTousLesArticlesDuneCategorie() {
-
+    public void afficherTousLesArticlesDuneCategorie(Scanner scanner) {
+        Form selectCategory = new Form(new ListRowType("CategoryId", "Veuillez entrez l'id de la category", ListUtils.listCategoryToMap(categoryRepository.findAll())));
+        int idCategory = (int) selectCategory.create(scanner).get("CategoryId");
+        Category categoryActivitiesToDisplay = categoryRepository.findById((long) idCategory).orElse(null);
+        if (categoryActivitiesToDisplay != null) {
+            for (Article article : articleRepository.findByCategory(categoryActivitiesToDisplay)) {
+                System.out.println(article);
+            }
+        }
     }
 
     @Override
@@ -246,7 +253,7 @@ public class TpShopRunner implements CommandLineRunner {
                     modifierUneCategorie(scanner);
                     break;
                 case 11:
-                    afficherTousLesArticlesDuneCategorie();
+                    afficherTousLesArticlesDuneCategorie(scanner);
                     break;
 
 
