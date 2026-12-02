@@ -261,6 +261,7 @@ public class TpShopRunner implements CommandLineRunner {
 
             }
         }
+        scanner.close();
     }
 
 }
