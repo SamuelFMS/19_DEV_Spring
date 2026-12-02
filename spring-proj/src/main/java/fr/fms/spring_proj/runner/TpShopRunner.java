@@ -135,8 +135,16 @@ public class TpShopRunner implements CommandLineRunner {
         }
     }
 
-    public void ajouterUneCategorie() {
-
+    public void ajouterUneCategorie(Scanner scanner) {
+        Form categorieForm = new Form(new TextRowType("nom categorie", "Veuillez entrez le nom de la catégorie"));
+        Map<String, Object> res = categorieForm.create(scanner);
+        Category category = new Category();
+        category.setName((String) res.get("nom categorie"));
+        System.out.println(category);
+        System.out.println("Etes vous sur ? y/n");
+        if (InputUtils.readBoolean(scanner)) {
+            categoryRepository.save(category);
+        }
     }
 
     public void afficherUneCategorie() {
@@ -197,7 +205,7 @@ public class TpShopRunner implements CommandLineRunner {
                     modifierUnArticle(scanner);
                     break;
                 case 7:
-                    ajouterUneCategorie();
+                    ajouterUneCategorie(scanner);
                     break;
                 case 8:
                     afficherUneCategorie();
