@@ -1,18 +1,15 @@
 package fr.fms.spring_proj.runner;
 
-import fr.fms.spring_proj.SpringProjApplication;
 import fr.fms.spring_proj.dao.ArticleRepository;
 import fr.fms.spring_proj.dao.CategoryRepository;
 import fr.fms.spring_proj.entities.Article;
 import fr.fms.spring_proj.entities.Category;
 import fr.fms.spring_proj.exception.EmptyArrayException;
-import fr.fms.spring_proj.utils.DisplayTable;
+import fr.fms.spring_proj.utils.table.DisplayTable;
 import fr.fms.spring_proj.utils.InputUtils;
-import fr.fms.spring_proj.utils.SearchTable;
+import fr.fms.spring_proj.utils.table.SearchTable;
 import fr.fms.spring_proj.utils.StringUtils;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 

@@ -1,6 +1,6 @@
 package fr.fms.spring_proj.entities;
 
-import fr.fms.spring_proj.utils.TableRow;
+import fr.fms.spring_proj.utils.table.TableRow;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;

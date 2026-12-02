@@ -1,4 +1,4 @@
-package fr.fms.spring_proj.utils;
+package fr.fms.spring_proj.utils.table;
 
 /**
  * Interface to become a table

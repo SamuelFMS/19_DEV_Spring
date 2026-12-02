@@ -1,4 +1,4 @@
-package fr.fms.spring_proj.utils;
+package fr.fms.spring_proj.utils.table;
 
 
 import fr.fms.spring_proj.exception.EmptyArrayException;
