@@ -154,8 +154,19 @@ public class TpShopRunner implements CommandLineRunner {
         }
     }
 
-    public void supprimerUneCategorie() {
-
+    public void supprimerUneCategorie(Scanner scanner) {
+        Form selectCategory = new Form(new ListRowType("CategoryId", "Veuillez entrez l'id de la category", ListUtils.listCategoryToMap(categoryRepository.findAll())));
+        int idCategory = (int) selectCategory.create(scanner).get("CategoryId");
+        Category categoryToDelete = categoryRepository.findById((long) idCategory).orElse(null);
+        if (categoryToDelete != null) {
+            System.out.println("Etes vous sur de vouloir Supprimer");
+            if(InputUtils.readBoolean(scanner)) {
+                categoryRepository.delete(categoryToDelete);
+            }
+        }
+        else {
+            System.out.println("Aucune suppression");
+        }
     }
 
     public void modifierUneCategorie() {
@@ -214,7 +225,7 @@ public class TpShopRunner implements CommandLineRunner {
                     afficherUneCategorie();
                     break;
                 case 9:
-                    supprimerUneCategorie();
+                    supprimerUneCategorie(scanner);
                     break;
                 case 10:
                     modifierUneCategorie();
