@@ -148,7 +148,10 @@ public class TpShopRunner implements CommandLineRunner {
     }
 
     public void afficherUneCategorie() {
-
+        List<Category> categories = categoryRepository.findAll();
+        for(Category category: categories) {
+            System.out.println(category);
+        }
     }
 
     public void supprimerUneCategorie() {
