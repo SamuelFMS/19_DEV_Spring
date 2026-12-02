@@ -255,7 +255,9 @@ public class TpShopRunner implements CommandLineRunner {
                 case 11:
                     afficherTousLesArticlesDuneCategorie(scanner);
                     break;
-
+                case 12:
+                    continueProgram = false;
+                    break;
 
             }
         }
