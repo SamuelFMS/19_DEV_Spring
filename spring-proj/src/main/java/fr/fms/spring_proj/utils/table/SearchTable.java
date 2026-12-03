@@ -1,7 +1,7 @@
 package fr.fms.spring_proj.utils.table;
 
 
-import fr.fms.spring_proj.exception.EmptyArrayException;
+import fr.fms.spring_proj.utils.table.exception.EmptyArrayException;
 
 import java.util.HashSet;
 import java.util.List;

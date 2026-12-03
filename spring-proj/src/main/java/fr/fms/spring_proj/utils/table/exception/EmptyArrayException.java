@@ -1,4 +1,4 @@
-package fr.fms.spring_proj.exception;
+package fr.fms.spring_proj.utils.table.exception;
 
 /**
  * Exception for an empty array
