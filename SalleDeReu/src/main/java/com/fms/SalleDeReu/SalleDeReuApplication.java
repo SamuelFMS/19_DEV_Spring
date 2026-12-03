@@ -55,7 +55,13 @@ public class SalleDeReuApplication implements CommandLineRunner {
 			System.out.println(salleReunion);
 			System.out.println("Etes vous sur de vouloir supprimer la salle ?");
 			if(InputUtils.readBoolean(scanner)) {
-				salleReunionRepository.delete(salleReunion);
+				List<Reservation> listReservation = reservationRepository.findBySalleReunion(salleReunion);
+				if(!listReservation.isEmpty()) {
+					System.out.println("Impossible de supprimer cette salle, il contient des réservations");
+
+				} else{
+					salleReunionRepository.delete(salleReunion);
+				}
 			}
 		}
 	}
