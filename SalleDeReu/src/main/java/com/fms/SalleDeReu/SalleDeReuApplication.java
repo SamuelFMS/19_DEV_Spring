@@ -4,10 +4,18 @@ import com.fms.SalleDeReu.dao.ReservationRepository;
 import com.fms.SalleDeReu.dao.SalleReunionRepository;
 import com.fms.SalleDeReu.entities.SalleReunion;
 import com.fms.SalleDeReu.utils.InputUtils;
+import com.fms.SalleDeReu.utils.ListUtils;
+import com.fms.SalleDeReu.utils.forms.EntierRowType;
+import com.fms.SalleDeReu.utils.forms.Form;
+import com.fms.SalleDeReu.utils.forms.ListRowType;
+import com.fms.SalleDeReu.utils.forms.TextRowType;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import javax.swing.text.html.parser.Entity;
+import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 @SpringBootApplication
@@ -24,8 +32,17 @@ public class SalleDeReuApplication implements CommandLineRunner {
 	}
 
 	public void creerUneSalleReunion(Scanner scanner) {
-
+		Form form = new Form(new TextRowType("nom salle","Nom de la salle a créer ?"),
+				new EntierRowType("Capaciter", "Quel sera la capacité de la salle ?", 1, 2000));
+		Map<String, Object> resultForm = form.create(scanner);
+		SalleReunion newSalleReunion = new SalleReunion(0, (String) resultForm.get("nom salle"), (int) resultForm.get("Capaciter"), null);
+		System.out.println(newSalleReunion);
+		System.out.println("Etes vous sur de vouloir enregistrer cette salle");
+		if(InputUtils.readBoolean(scanner)) {
+			salleReunionRepository.save(newSalleReunion);
+		}
 	}
+
 
 	public void supprimerUneSalleReunion(Scanner scanner) {}
 
