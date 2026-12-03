@@ -1,6 +1,7 @@
 package com.fms.SalleDeReu.utils;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
@@ -122,5 +123,28 @@ public class InputUtils {
             }
         }
         return localDate;
+    }
+
+    /**
+     * Read a time hh:mm
+     *
+     * @param scanner
+     * @return
+     */
+    public static LocalTime readLocalTime(Scanner scanner) {
+        LocalTime localTime = null;
+        boolean isInputValid = false;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+        System.out.println("Une heure est attendu ex: HH:mm");
+        while (!isInputValid) {
+            String timeString = scanner.next();
+            try {
+                localTime = LocalTime.parse(timeString, formatter);
+                isInputValid = true;
+            }   catch (DateTimeParseException e) {
+                System.out.println("Ce n'est pas une heure valide !");
+            }
+        }
+        return localTime;
     }
 }
