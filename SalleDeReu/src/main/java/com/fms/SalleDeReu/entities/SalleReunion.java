@@ -26,5 +26,6 @@ public class SalleReunion {
     private String name;
     private int capacity;
     @OneToMany(mappedBy = "salleReunion")
+    @ToString.Exclude
     private Collection<Reservation> reservations;
 }

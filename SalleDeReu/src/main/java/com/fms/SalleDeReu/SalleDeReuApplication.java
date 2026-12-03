@@ -44,7 +44,27 @@ public class SalleDeReuApplication implements CommandLineRunner {
 	}
 
 
-	public void supprimerUneSalleReunion(Scanner scanner) {}
+	public void supprimerUneSalleReunion(Scanner scanner) {
+		List<SalleReunion> salleReunions = salleReunionRepository.findAll();
+		Map<Integer,String> mapSalle = ListUtils.convertListToMap(salleReunions,
+				salle -> {
+					return Math.toIntExact(salle.getId());
+				},
+				SalleReunion::getName
+		);
+		mapSalle.put(0, "Aucune");
+		Form choixSalle = new Form(new ListRowType("id_salle", "Choisissez une salle id ? ", mapSalle
+		));
+		int idSalle = (int)choixSalle.create(scanner).get("id_salle");
+		SalleReunion salleReunion = salleReunionRepository.findById((long) idSalle).orElse(null);
+		if(salleReunion != null) {
+			System.out.println(salleReunion);
+			System.out.println("Etes vous sur de vouloir supprimer la salle ?");
+			if(InputUtils.readBoolean(scanner)) {
+				salleReunionRepository.delete(salleReunion);
+			}
+		}
+	}
 
 	public void modifierUneSalleReunion(Scanner scanner) {}
 
