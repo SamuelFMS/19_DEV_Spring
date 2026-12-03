@@ -1,5 +1,8 @@
 package com.fms.SalleDeReu.utils;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 /**
@@ -96,5 +99,28 @@ public class InputUtils {
             }
         }
         return res;
+    }
+
+    /**
+     * Read a date (dd-mm-yyyy)
+     *
+     * @param scanner
+     * @return
+     */
+    public static LocalDate readLocalDate(Scanner scanner) {
+        LocalDate localDate = null;
+        boolean isInputValid = false;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-uuuu");
+        System.out.println("Une date est attendu ex: dd-mm-yyyy");
+        while (!isInputValid) {
+            String dateString = scanner.next();
+            try {
+                localDate = LocalDate.parse(dateString, formatter);
+                isInputValid = true;
+            }  catch (DateTimeParseException e) {
+                System.out.println("Ce n'est pas une date valide !");
+            }
+        }
+        return localDate;
     }
 }
