@@ -23,6 +23,8 @@ public class EntierRowType extends FormRow{
     @Override
     Object inputValue(Scanner scanner) {
         System.out.println(getQuestion());
-        return InputUtils.readInteger(scanner, min, max);
+        int newValue = InputUtils.readInteger(scanner, min, max);
+        setCurrentValue(newValue);
+        return newValue;
     }
 }

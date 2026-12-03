@@ -66,7 +66,38 @@ public class SalleDeReuApplication implements CommandLineRunner {
 		}
 	}
 
-	public void modifierUneSalleReunion(Scanner scanner) {}
+	public void modifierUneSalleReunion(Scanner scanner) {
+		List<SalleReunion> salleReunions = salleReunionRepository.findAll();
+		Map<Integer,String> mapSalle = ListUtils.convertListToMap(salleReunions,
+				salle -> {
+					return Math.toIntExact(salle.getId());
+				},
+				SalleReunion::getName
+		);
+		mapSalle.put(0, "Aucune");
+		Form choixSalle = new Form(new ListRowType("id_salle", "Choisissez une salle id ? ", mapSalle
+		));
+		int idSalle = (int)choixSalle.create(scanner).get("id_salle");
+		SalleReunion salleReunion = salleReunionRepository.findById((long) idSalle).orElse(null);
+		if(salleReunion != null) {
+			Form editionForm = new Form(new TextRowType("Nom de la salle", "Nouveau nom de la salle", salleReunion.getName()),
+					new EntierRowType("Capaciter", "Nouvelle capacité? ", salleReunion.getCapacity(), 1, 2000));
+			Map<String, Object> resultEditionForm = editionForm.edit(scanner);
+			if(!resultEditionForm.isEmpty()) {
+				for(Map.Entry<String, Object> el:resultEditionForm.entrySet()) {
+					switch(el.getKey()) {
+						case "Nom de la salle":
+							salleReunion.setName((String) el.getValue());
+							break;
+						case "Capaciter":
+							salleReunion.setCapacity((Integer) el.getValue());
+							break;
+					}
+				}
+				salleReunionRepository.save(salleReunion);
+			}
+		}
+	}
 
 	public void reserverUneSalleReunion(Scanner scanner) {}
 
